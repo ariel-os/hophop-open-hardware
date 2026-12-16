@@ -696,12 +696,37 @@
       }
     ],
     "used_designators": "",
-    "variants": []
+    "variants": [
+      {
+        "description": "Carrier supplies radio 3.42–3.50 V under load, host 3.3 V and RTC backup; carrier charger accepts A21 wake.",
+        "name": "External power board"
+      },
+      {
+        "description": "Modem 3 with its circuit omitted; R101–R108 fitted: A14–A18 reach the application MCU, A19, B15, B16 reach the debug muxes through U102.",
+        "name": "Two modems"
+      }
+    ]
   },
   "sheets": [
     [
       "6479bd4a-4727-5570-862b-0cf216f0b124",
       "grasshopper-cerberus"
+    ],
+    [
+      "e023641a-2fc1-4d5d-a80c-61d06d0ff26a",
+      "USB and 3.3 V supply"
+    ],
+    [
+      "7d7863c8-559e-40f5-8bb1-f8c47c1997f9",
+      "Sleep and rail control"
+    ],
+    [
+      "2b07b656-2f18-47dd-9e8b-2675f9d0105e",
+      "Application MCU core"
+    ],
+    [
+      "2de03486-d91b-4508-ba92-9381f0e4ac3f",
+      "Debug routing"
     ],
     [
       "bf8f5339-9681-5495-b5fd-05aeee2b9141",
@@ -714,14 +739,6 @@
     [
       "2d7edcb7-068e-55e4-b970-ebfd8f4270c4",
       "Modem 3"
-    ],
-    [
-      "2b07b656-2f18-47dd-9e8b-2675f9d0105e",
-      "Application MCU core"
-    ],
-    [
-      "e023641a-2fc1-4d5d-a80c-61d06d0ff26a",
-      "USB and 3.3 V supply"
     ]
   ],
   "text_variables": {},
