@@ -10,4 +10,5 @@
   (lib (name "HopHop_Switch")(type "KiCad")(uri "${KIPRJMOD}/../../libs/symbols/HopHop_Switch.kicad_sym")(options "")(descr ""))
   (lib (name "HopHop_Transistor_FET")(type "KiCad")(uri "${KIPRJMOD}/../../libs/symbols/HopHop_Transistor_FET.kicad_sym")(options "")(descr ""))
   (lib (name "HopHop_Power")(type "KiCad")(uri "${KIPRJMOD}/../../libs/symbols/HopHop_Power.kicad_sym")(options "")(descr ""))
+  (lib (name "HopHop_Battery_Management")(type "KiCad")(uri "${KIPRJMOD}/../../libs/symbols/HopHop_Battery_Management.kicad_sym")(options "")(descr ""))
 )

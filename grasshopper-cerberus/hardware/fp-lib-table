@@ -16,4 +16,5 @@
   (lib (name "HopHop_Package_TO_SOT_SMD")(type "KiCad")(uri "${KIPRJMOD}/../../libs/footprints/HopHop_Package_TO_SOT_SMD")(options "")(descr ""))
   (lib (name "HopHop_RF_Antenna")(type "KiCad")(uri "${KIPRJMOD}/../../libs/footprints/HopHop_RF_Antenna")(options "")(descr ""))
   (lib (name "HopHop_Resistor_SMD")(type "KiCad")(uri "${KIPRJMOD}/../../libs/footprints/HopHop_Resistor_SMD")(options "")(descr ""))
+  (lib (name "HopHop_Package_BGA")(type "KiCad")(uri "${KIPRJMOD}/../../libs/footprints/HopHop_Package_BGA")(options "")(descr ""))
 )

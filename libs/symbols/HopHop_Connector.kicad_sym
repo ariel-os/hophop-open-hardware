@@ -724,10 +724,10 @@
 				(at 0 25.4 0)
 				(effects (font (size 1.27 1.27)))
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 22.86 180)
 				(length 5.08)
-				(name "NC"
+				(name "VBUS"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A1"
@@ -754,20 +754,20 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 15.24 180)
 				(length 5.08)
-				(name "NC"
+				(name "USB_D+"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 12.7 180)
 				(length 5.08)
-				(name "NC"
+				(name "USB_D-"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A5"
@@ -797,7 +797,7 @@
 			(pin passive line
 				(at 12.7 5.08 180)
 				(length 5.08)
-				(name "APP_P1_19"
+				(name "TIME_SYNC"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A8"
@@ -854,60 +854,60 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -10.16 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.00"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A14"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -12.7 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.01"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A15"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -15.24 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.02"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A16"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -17.78 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.03"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A17"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -20.32 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.04"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A18"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -22.86 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.05"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A19"
@@ -956,20 +956,20 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 17.78 180)
 				(length 5.08)
-				(name "NC"
+				(name "M1_SIM_DET"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B3"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 15.24 180)
 				(length 5.08)
-				(name "NC"
+				(name "~{CHG_INT}"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B4"
@@ -979,7 +979,7 @@
 			(pin passive line
 				(at 12.7 12.7 180)
 				(length 5.08)
-				(name "APP_NRESET"
+				(name "APP_~{RESET}"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B5"
@@ -1076,20 +1076,20 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -12.7 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.06"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B15"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -15.24 180)
 				(length 5.08)
-				(name "NC"
+				(name "M3_P0.07"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B16"
@@ -1099,7 +1099,7 @@
 			(pin passive line
 				(at 12.7 -17.78 180)
 				(length 5.08)
-				(name "EXT_RST"
+				(name "EXT_~{RST}"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B17"
@@ -1265,5 +1265,535 @@
 			)
 		)
 		(embedded_fonts no)
+	)
+	(symbol "Grasshopper_Cerberus_Edge_44"
+		(pin_names
+			(offset 0.508)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 31.75 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Grasshopper_Cerberus_Edge_44"
+			(at 0 29.21 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "HopHop_Connector:Grasshopper_Cerberus_Edge_2x22_P2.54mm_Castellated_Row45.72mm"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "44-contact Cerberus edge, extended at the far end of both rows for external power management"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "ki_keywords" "castellated module edge carrier Grasshopper Cerberus"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "ki_fp_filters" "Grasshopper?Cerberus?Edge*"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Characteristics" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Package ID" "castellated 2x20"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Source" "board feature"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Critical" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Notes" "Pin names are the Grasshopper Cerberus net names; NC positions are reserved (A1 for a future 5 V supply, as Nymph VBUS)."
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(symbol "Grasshopper_Cerberus_Edge_44_1_1"
+			(rectangle
+				(start -12.7 26.67)
+				(end 7.62 -52.07)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(text "Row A"
+				(at 0 25.4 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(pin passive line
+				(at 12.7 22.86 180)
+				(length 5.08)
+				(name "VBUS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 15.24 180)
+				(length 5.08)
+				(name "CARRIER_3V3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 12.7 180)
+				(length 5.08)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 2.54 180)
+				(length 5.08)
+				(name "USB_D+"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 0 180)
+				(length 5.08)
+				(name "USB_D-"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -2.54 180)
+				(length 5.08)
+				(name "PWR_SCL"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A6"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -5.08 180)
+				(length 5.08)
+				(name "PWR_SDA"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A7"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -7.62 180)
+				(length 5.08)
+				(name "TIME_SYNC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -10.16 180)
+				(length 5.08)
+				(name "APP_P1_24"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -12.7 180)
+				(length 5.08)
+				(name "SW_S5"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -15.24 180)
+				(length 5.08)
+				(name "SW_S6"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -17.78 180)
+				(length 5.08)
+				(name "SW_S7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -20.32 180)
+				(length 5.08)
+				(name "SW_S8"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A13"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -22.86 180)
+				(length 5.08)
+				(name "M3_P0.00"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A14"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -25.4 180)
+				(length 5.08)
+				(name "M3_P0.01"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A15"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -27.94 180)
+				(length 5.08)
+				(name "M3_P0.02"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A16"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -30.48 180)
+				(length 5.08)
+				(name "M3_P0.03"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A17"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -33.02 180)
+				(length 5.08)
+				(name "M3_P0.04"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A18"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -35.56 180)
+				(length 5.08)
+				(name "M3_P0.05"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A19"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -38.1 180)
+				(length 5.08)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A20"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -48.26 180)
+				(length 5.08)
+				(name "CHARGER_WAKE_N"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A21"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -50.8 180)
+				(length 5.08)
+				(name "RTC_BACKUP_IN"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A22"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "Grasshopper_Cerberus_Edge_44_2_1"
+			(rectangle
+				(start -12.7 26.67)
+				(end 7.62 -59.69)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(text "Row B"
+				(at 0 25.4 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(pin passive line
+				(at 12.7 22.86 180)
+				(length 5.08)
+				(name "CARRIER_3V3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 20.32 180)
+				(length 5.08)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 10.16 180)
+				(length 5.08)
+				(name "M1_SIM_DET"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 7.62 180)
+				(length 5.08)
+				(name "~{CHG_INT}"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 5.08 180)
+				(length 5.08)
+				(name "APP_~{RESET}"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 2.54 180)
+				(length 5.08)
+				(name "APP_SWDCLK"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B6"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 0 180)
+				(length 5.08)
+				(name "APP_SWDIO"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B7"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -2.54 180)
+				(length 5.08)
+				(name "HS_DCX_RXD"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -5.08 180)
+				(length 5.08)
+				(name "HS_MOSI_TXD"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -7.62 180)
+				(length 5.08)
+				(name "HS_MISO_CTS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -10.16 180)
+				(length 5.08)
+				(name "HS_CS_RTS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -12.7 180)
+				(length 5.08)
+				(name "HS_SCK"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -15.24 180)
+				(length 5.08)
+				(name "HS_INT"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B13"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -17.78 180)
+				(length 5.08)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B14"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -27.94 180)
+				(length 5.08)
+				(name "M3_P0.06"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B15"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -30.48 180)
+				(length 5.08)
+				(name "M3_P0.07"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B16"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -33.02 180)
+				(length 5.08)
+				(name "EXT_~{RST}"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B17"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -35.56 180)
+				(length 5.08)
+				(name "EXT_SWCLK"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B18"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -38.1 180)
+				(length 5.08)
+				(name "EXT_SWDIO"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B19"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -40.64 180)
+				(length 5.08)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B20"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -53.34 180)
+				(length 5.08)
+				(name "EXT_LOGIC_3V3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B21"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 12.7 -55.88 180)
+				(length 5.08)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B22"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
 	)
 )
