@@ -12,7 +12,7 @@
 		(comment 1 "Designer: @joelsa")
 	)
 	(lib_symbols
-		(symbol "HopHop_Power_Management:TPS3840PL"
+		(symbol "HopHop_Analog_Switch:TS3USB221ARSE"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -29,7 +29,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "TPS3840PL40"
+			(property "Value" "TS3USB221ARSE"
 				(at 1.27 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -40,7 +40,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -51,7 +51,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3840.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -62,7 +62,7 @@
 					)
 				)
 			)
-			(property "Description" "Nano-power voltage supervisor, fixed threshold, push-pull active-low reset, manual reset and programmable delay, 1.5-10 V, 300 nA, SOT-23-5"
+			(property "Description" "High-speed USB 2.0 1:2 switch, 6 ohm, 900 MHz, active-low enable, isolates when unpowered, 2.5-3.3 V, UQFN-10 RSE"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -73,7 +73,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "supply voltage supervisor reset monitor nano power"
+			(property "ki_keywords" "USB 2.0 high speed switch multiplexer isolation"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -84,7 +84,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "ki_fp_filters" "Texas*UQFN*10*1.5x2mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -95,10 +95,10 @@
 					)
 				)
 			)
-			(symbol "TPS3840PL_0_1"
+			(symbol "TS3USB221ARSE_0_1"
 				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
+					(start -7.62 7.62)
+					(end 7.62 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -108,11 +108,29 @@
 					)
 				)
 			)
-			(symbol "TPS3840PL_1_1"
-				(pin power_in line
-					(at 0 7.62 270)
+			(symbol "TS3USB221ARSE_1_1"
+				(pin passive line
+					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "VDD"
+					(name "1D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "1D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -127,10 +145,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -7.62 90)
+				(pin passive line
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(name "GND"
+					(name "2D+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -145,10 +163,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 2.54 0)
+				(pin passive line
+					(at 10.16 -5.08 180)
 					(length 2.54)
-					(name "~{MR}"
+					(name "2D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -163,10 +181,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -10.16 -2.54 0)
+				(pin power_in line
+					(at 0 -12.7 90)
 					(length 2.54)
-					(name "CT"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -181,17 +199,89 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 2.54 180)
+				(pin input line
+					(at -10.16 -7.62 0)
 					(length 2.54)
-					(name "~{RESET}"
+					(name "~{OE}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "1"
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -529,8 +619,7 @@
 				)
 				(polyline
 					(pts
-						(xy -0.635 1.27) (xy 0.635 1.27) (xy 0.635 -1.27) (xy -0.635 -1.27)
-						(xy -0.635 1.27)
+						(xy -0.635 1.27) (xy 0.635 1.27) (xy 0.635 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -1279,8 +1368,7 @@
 			(symbol "FerriteBead_Small_0_1"
 				(polyline
 					(pts
-						(xy -1.8288 0.2794) (xy -1.1176 1.4986) (xy 1.8288 -0.2032)
-						(xy 1.1176 -1.4224) (xy -1.8288 0.2794)
+						(xy -1.8288 0.2794) (xy -1.1176 1.4986) (xy 1.8288 -0.2032) (xy 1.1176 -1.4224) (xy -1.8288 0.2794)
 					)
 					(stroke
 						(width 0)
@@ -2973,8 +3061,7 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27)
-						(xy 0 -1.27)
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -3109,8 +3196,7 @@
 			(symbol "PWR_FLAG_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905)
-						(xy 0 1.27)
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
 					)
 					(stroke
 						(width 0)
@@ -3252,6 +3338,196 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "HopHop_Power_Management:TPS3840PL"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 1.27 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TPS3840PL40"
+				(at 1.27 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3840.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Nano-power voltage supervisor, fixed threshold, push-pull active-low reset, manual reset and programmable delay, 1.5-10 V, 300 nA, SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "supply voltage supervisor reset monitor nano power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS3840PL_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS3840PL_1_1"
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "~{RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "~{MR}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "CT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3805,286 +4081,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "HopHop_Analog_Switch:TS3USB221ARSE"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 1.27 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "TS3USB221ARSE"
-				(at 1.27 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "High-speed USB 2.0 1:2 switch, 6 ohm, 900 MHz, active-low enable, isolates when unpowered, 2.5-3.3 V, UQFN-10 RSE"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "USB 2.0 high speed switch multiplexer isolation"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Texas*UQFN*10*1.5x2mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TS3USB221ARSE_0_1"
-				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TS3USB221ARSE_1_1"
-				(pin power_in line
-					(at 0 10.16 270)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -12.7 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 5.08 0)
-					(length 2.54)
-					(name "D+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "D-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -7.62 0)
-					(length 2.54)
-					(name "~{OE}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "1D+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "1D-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "2D+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "2D-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "HopHop_Transistor_FET:DMN2990UFA"
 			(pin_numbers
 				(hide yes)
@@ -4484,16 +4480,16 @@
 		)
 	)
 	(junction
+		(at 254 27.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "07117853-ddfd-4960-9008-20e1d18a7724")
+	)
+	(junction
 		(at 127 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0e60fac0-e211-4457-a0fb-6811a2554f51")
-	)
-	(junction
-		(at 223.52 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e711a490-7dd8-44e2-81b7-1c52940c58f5")
 	)
 	(junction
 		(at 48.26 39.37)
@@ -4538,6 +4534,12 @@
 		(uuid "7724aedd-09b5-471f-8137-c5d9f93393e9")
 	)
 	(junction
+		(at 261.62 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "92a0ae6c-c55a-4d90-940d-9eaf7adbaf7e")
+	)
+	(junction
 		(at 111.76 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4556,6 +4558,12 @@
 		(uuid "b1652bb6-d6ba-47aa-b9f3-348649225fed")
 	)
 	(junction
+		(at 251.46 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d3aa47e4-73e4-412d-87f8-8875fb08930c")
+	)
+	(junction
 		(at 81.28 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4566,6 +4574,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dd270101-bf3a-4e9a-a6cf-8a01d47ef2a9")
+	)
+	(junction
+		(at 223.52 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e711a490-7dd8-44e2-81b7-1c52940c58f5")
 	)
 	(junction
 		(at 116.84 30.48)
@@ -4598,16 +4612,24 @@
 		(uuid "fe010bab-ee30-40b4-8ab2-496ddda8a723")
 	)
 	(no_connect
-		(at 58.42 57.15)
-		(uuid "8aae3695-9da1-4a1e-ae0b-8c656db28884")
-	)
-	(no_connect
 		(at 228.6 109.22)
 		(uuid "341746d2-6460-4bcc-aea6-efc2e987cd3c")
 	)
 	(no_connect
+		(at 58.42 57.15)
+		(uuid "8aae3695-9da1-4a1e-ae0b-8c656db28884")
+	)
+	(no_connect
+		(at 264.16 58.42)
+		(uuid "9d045ee6-074e-4e65-ae25-05cee9a40f74")
+	)
+	(no_connect
 		(at 43.18 111.76)
 		(uuid "9eb4196f-64a6-4f47-ba63-9c8ff41a0883")
+	)
+	(no_connect
+		(at 264.16 55.88)
+		(uuid "a34c8c33-a94c-4378-ac2f-6dee9e28f66b")
 	)
 	(no_connect
 		(at 190.5 27.94)
@@ -4625,76 +4647,6 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 119.38) (xy 238.76 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec45dd15-7215-4da5-b362-f66808b167a1")
-	)
-	(wire
-		(pts
-			(xy 223.52 106.68) (xy 223.52 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4519db2-83c0-448f-b46d-890b582c7f8c")
-	)
-	(wire
-		(pts
-			(xy 238.76 101.6) (xy 238.76 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce69d411-4cf1-4e25-b99f-96f45d20510d")
-	)
-	(wire
-		(pts
-			(xy 223.52 101.6) (xy 238.76 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbd3acc6-4e72-48a3-88bc-2793ca988375")
-	)
-	(wire
-		(pts
-			(xy 210.82 101.6) (xy 223.52 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06b9eb6d-37bc-4384-ba1f-180af869b96c")
-	)
-	(wire
-		(pts
-			(xy 251.46 109.22) (xy 251.46 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9620de88-5920-48e1-a62a-0fe97e1f1770")
-	)
-	(wire
-		(pts
-			(xy 248.92 109.22) (xy 251.46 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d57ab57f-3323-4ecb-977e-19c7fb6da6f0")
-	)
-	(wire
-		(pts
 			(xy 60.96 119.38) (xy 53.34 119.38)
 		)
 		(stroke
@@ -4702,6 +4654,16 @@
 			(type default)
 		)
 		(uuid "04fcad5c-b026-449c-88a8-d451e3b508b2")
+	)
+	(wire
+		(pts
+			(xy 261.62 76.2) (xy 271.78 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05ae967d-c7c0-4740-b1c9-38abbb797940")
 	)
 	(wire
 		(pts
@@ -4715,6 +4677,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 101.6) (xy 223.52 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06b9eb6d-37bc-4384-ba1f-180af869b96c")
+	)
+	(wire
+		(pts
 			(xy 177.8 55.88) (xy 180.34 55.88)
 		)
 		(stroke
@@ -4722,6 +4694,16 @@
 			(type default)
 		)
 		(uuid "078d8381-2191-46de-8d4b-d8006d84f5fd")
+	)
+	(wire
+		(pts
+			(xy 271.78 68.58) (xy 271.78 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "078e26af-fe79-4189-b559-ac30e333d525")
 	)
 	(wire
 		(pts
@@ -4795,6 +4777,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 66.04) (xy 254 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18599303-0d00-46e4-bc8c-638f82e1f328")
+	)
+	(wire
+		(pts
 			(xy 172.72 25.4) (xy 190.5 25.4)
 		)
 		(stroke
@@ -4862,6 +4854,26 @@
 			(type default)
 		)
 		(uuid "24833bde-1e79-4834-95ee-90196aaf8fad")
+	)
+	(wire
+		(pts
+			(xy 264.16 48.26) (xy 266.7 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25869c91-0c4f-4f65-a290-8d051a6bbea2")
+	)
+	(wire
+		(pts
+			(xy 241.3 60.96) (xy 241.3 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26b7cc09-ed55-4f6e-9e34-b466904fb592")
 	)
 	(wire
 		(pts
@@ -5065,6 +5077,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 83.82) (xy 254 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "475e20d3-8da6-4409-b0c6-1046e1e3d678")
+	)
+	(wire
+		(pts
 			(xy 172.72 30.48) (xy 172.72 25.4)
 		)
 		(stroke
@@ -5072,6 +5094,16 @@
 			(type default)
 		)
 		(uuid "49f95bb0-b87f-4869-9454-3791c939826e")
+	)
+	(wire
+		(pts
+			(xy 236.22 58.42) (xy 236.22 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e93da60-3211-4c70-bb78-5b62ba82b524")
 	)
 	(wire
 		(pts
@@ -5095,6 +5127,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 76.2) (xy 261.62 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54ce5805-0727-47cf-9176-f004104a09b6")
+	)
+	(wire
+		(pts
 			(xy 170.18 99.06) (xy 172.72 99.06)
 		)
 		(stroke
@@ -5105,6 +5147,16 @@
 	)
 	(wire
 		(pts
+			(xy 228.6 121.92) (xy 228.6 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "558bb6ae-7f98-466f-b1a2-76e6be42c1b7")
+	)
+	(wire
+		(pts
 			(xy 180.34 30.48) (xy 177.8 30.48)
 		)
 		(stroke
@@ -5112,6 +5164,26 @@
 			(type default)
 		)
 		(uuid "562f9d8e-6bf9-4eb0-976e-fa10a419e5df")
+	)
+	(wire
+		(pts
+			(xy 241.3 83.82) (xy 251.46 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "564078ea-b7cf-46b3-8294-9e0d4af3e565")
+	)
+	(wire
+		(pts
+			(xy 241.3 91.44) (xy 241.3 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56c7e54b-9c05-40c7-8504-b570f422dc17")
 	)
 	(wire
 		(pts
@@ -5185,6 +5257,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 27.94) (xy 261.62 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6338ecc0-4b7a-4b3a-9580-98f1f9dd7993")
+	)
+	(wire
+		(pts
 			(xy 127 119.38) (xy 124.46 119.38)
 		)
 		(stroke
@@ -5192,6 +5274,16 @@
 			(type default)
 		)
 		(uuid "6422f349-cdc6-4b14-9c1a-1abf450240c0")
+	)
+	(wire
+		(pts
+			(xy 243.84 58.42) (xy 236.22 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "648f6efc-4070-4a79-b110-0da0f9ad5a68")
 	)
 	(wire
 		(pts
@@ -5215,6 +5307,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 33.02) (xy 261.62 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "685d7381-0d75-4928-8471-16b88da602a0")
+	)
+	(wire
+		(pts
 			(xy 48.26 62.23) (xy 48.26 64.77)
 		)
 		(stroke
@@ -5222,6 +5324,16 @@
 			(type default)
 		)
 		(uuid "68a4bc51-e098-4196-a163-2b011e3dda03")
+	)
+	(wire
+		(pts
+			(xy 264.16 50.8) (xy 266.7 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69eee6e7-cdc6-4599-bae4-bd43919a4ba6")
 	)
 	(wire
 		(pts
@@ -5282,6 +5394,16 @@
 			(type default)
 		)
 		(uuid "70cd1d29-ece6-4f38-8f83-dbe958b5b3d8")
+	)
+	(wire
+		(pts
+			(xy 129.54 76.2) (xy 121.92 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "712510b8-9e55-4d51-a106-6fc10496ce86")
 	)
 	(wire
 		(pts
@@ -5385,6 +5507,16 @@
 	)
 	(wire
 		(pts
+			(xy 228.6 114.3) (xy 228.6 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8aae1e2e-3f83-4549-81ea-62f60c5796fc")
+	)
+	(wire
+		(pts
 			(xy 215.9 60.96) (xy 215.9 71.12)
 		)
 		(stroke
@@ -5415,6 +5547,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 109.22) (xy 251.46 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9620de88-5920-48e1-a62a-0fe97e1f1770")
+	)
+	(wire
+		(pts
 			(xy 170.18 66.04) (xy 172.72 66.04)
 		)
 		(stroke
@@ -5432,6 +5574,16 @@
 			(type default)
 		)
 		(uuid "99cf9720-0b44-4a95-bb8e-636a2b5f9c0d")
+	)
+	(wire
+		(pts
+			(xy 241.3 83.82) (xy 241.3 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bfda8e0-aafa-4526-b5ab-f0be12629f4b")
 	)
 	(wire
 		(pts
@@ -5472,6 +5624,16 @@
 			(type default)
 		)
 		(uuid "a0e65f09-fd26-40bc-abc9-b039b06b55d7")
+	)
+	(wire
+		(pts
+			(xy 271.78 76.2) (xy 271.78 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a145cad4-df06-4139-981c-45450253a196")
 	)
 	(wire
 		(pts
@@ -5665,6 +5827,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 27.94) (xy 254 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b91b5c2e-b345-4910-b14c-357918f9b9de")
+	)
+	(wire
+		(pts
 			(xy 48.26 39.37) (xy 55.88 39.37)
 		)
 		(stroke
@@ -5692,6 +5864,16 @@
 			(type default)
 		)
 		(uuid "bbbafb07-8ec2-4fd2-8317-6b0cb88ed387")
+	)
+	(wire
+		(pts
+			(xy 223.52 101.6) (xy 238.76 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbd3acc6-4e72-48a3-88bc-2793ca988375")
 	)
 	(wire
 		(pts
@@ -5752,6 +5934,16 @@
 			(type default)
 		)
 		(uuid "c4272e14-616a-4d24-b0ca-6ce7d803c7a5")
+	)
+	(wire
+		(pts
+			(xy 223.52 106.68) (xy 223.52 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4519db2-83c0-448f-b46d-890b582c7f8c")
 	)
 	(wire
 		(pts
@@ -5845,6 +6037,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 101.6) (xy 238.76 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce69d411-4cf1-4e25-b99f-96f45d20510d")
+	)
+	(wire
+		(pts
 			(xy 170.18 101.6) (xy 172.72 101.6)
 		)
 		(stroke
@@ -5875,6 +6077,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 60.96) (xy 241.3 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d35b60fc-a802-4791-b6d5-7883f5661529")
+	)
+	(wire
+		(pts
 			(xy 91.44 91.44) (xy 96.52 91.44)
 		)
 		(stroke
@@ -5882,6 +6094,16 @@
 			(type default)
 		)
 		(uuid "d434f7ba-39f9-40bd-9669-674b18d4e7d7")
+	)
+	(wire
+		(pts
+			(xy 248.92 109.22) (xy 251.46 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d57ab57f-3323-4ecb-977e-19c7fb6da6f0")
 	)
 	(wire
 		(pts
@@ -5925,6 +6147,16 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 76.2) (xy 261.62 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9e7c70d-8082-425a-897e-bd2e6b1b9def")
+	)
+	(wire
+		(pts
 			(xy 193.04 58.42) (xy 195.58 58.42)
 		)
 		(stroke
@@ -5965,6 +6197,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 50.8) (xy 236.22 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dec2f065-b1a4-44c5-9623-1940414c3f60")
+	)
+	(wire
+		(pts
 			(xy 48.26 36.83) (xy 48.26 39.37)
 		)
 		(stroke
@@ -5995,6 +6237,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 88.9) (xy 261.62 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e158f94c-0423-4ec9-8bd5-30e65860d53a")
+	)
+	(wire
+		(pts
 			(xy 170.18 137.16) (xy 172.72 137.16)
 		)
 		(stroke
@@ -6002,6 +6254,16 @@
 			(type default)
 		)
 		(uuid "e2ad14b5-21f5-4be0-9dc9-cc11961ca041")
+	)
+	(wire
+		(pts
+			(xy 129.54 73.66) (xy 121.92 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e63fd44b-8d2a-459d-9ae7-fbe24d2953aa")
 	)
 	(wire
 		(pts
@@ -6022,6 +6284,16 @@
 			(type default)
 		)
 		(uuid "e73d18cf-5bea-4e14-813d-4e95d8232379")
+	)
+	(wire
+		(pts
+			(xy 238.76 119.38) (xy 238.76 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec45dd15-7215-4da5-b362-f66808b167a1")
 	)
 	(wire
 		(pts
@@ -6085,6 +6357,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 48.26) (xy 236.22 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7dd91e5-6bd5-4ab5-afae-cf4ea04bcab0")
+	)
+	(wire
+		(pts
 			(xy 55.88 39.37) (xy 55.88 36.83)
 		)
 		(stroke
@@ -6092,6 +6374,16 @@
 			(type default)
 		)
 		(uuid "f84c283a-d738-48dc-9cb9-670f61f40e4d")
+	)
+	(wire
+		(pts
+			(xy 254 43.18) (xy 254 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd71e6d4-d92d-4edf-893d-e1490bcdf271")
 	)
 	(label "APP_~{RESET}"
 		(at 71.12 46.99 180)
@@ -6103,6 +6395,26 @@
 		)
 		(uuid "21c81215-d01a-4f97-96fd-6312cdf19de8")
 	)
+	(label "MCU_D+"
+		(at 121.92 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "44863263-4fa4-40a2-b86a-49bb38f77825")
+	)
+	(label "MCU_D+"
+		(at 236.22 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "53d1cc9a-dcae-460d-a004-261c43c49950")
+	)
 	(label "APP_SWDCLK"
 		(at 71.12 52.07 180)
 		(effects
@@ -6113,6 +6425,16 @@
 		)
 		(uuid "594bea52-b466-492e-8d30-fdf556461dc3")
 	)
+	(label "VBUS_SW"
+		(at 210.82 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6ff42f2-c404-43c6-bca5-353516288045")
+	)
 	(label "APP_SWDIO"
 		(at 71.12 54.61 180)
 		(effects
@@ -6122,6 +6444,46 @@
 			(justify right bottom)
 		)
 		(uuid "aeddd1de-08d7-4054-85b2-5ad07f87c3d0")
+	)
+	(label "~{USB_EN}"
+		(at 241.3 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "be5a461d-0d6a-4d09-99be-393f4a2fb339")
+	)
+	(label "VBUS_SW"
+		(at 172.72 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "da3333e8-02e1-444f-9efc-269555432897")
+	)
+	(label "MCU_D-"
+		(at 121.92 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f949b0a8-bdd2-44b7-9a55-d8bbeb8af82b")
+	)
+	(label "MCU_D-"
+		(at 236.22 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f957a07d-05fa-4bc5-9c51-7c9ce3592ffc")
 	)
 	(hierarchical_label "HS_MOSI_TXD"
 		(shape bidirectional)
@@ -6588,6 +6950,83 @@
 		)
 	)
 	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 261.62 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "01874bfc-12e4-453f-b7c5-2a5f99ec375b")
+		(property "Reference" "#PWR436"
+			(at 261.62 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 261.62 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 261.62 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "86b53353-2714-4b53-9cd7-2c24e8455eb1")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR436")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "HopHop_Device:C_Small")
 		(at 91.44 124.46 0)
 		(unit 1)
@@ -6683,6 +7122,122 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "C413")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Analog_Switch:TS3USB221ARSE")
+		(at 254 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "05d5c176-624c-43cb-a60c-cb808d1ee809")
+		(property "Reference" "U403"
+			(at 255.27 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TS3USB221ARSE"
+			(at 255.27 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm"
+			(at 254 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf"
+			(at 254 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "High-speed USB 2.0 1:2 switch, 6 ohm, 900 MHz, active-low enable, isolates when unpowered, 2.5-3.3 V, UQFN-10 RSE"
+			(at 254 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TS3USB221ARSER"
+			(at 254 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "10"
+			(uuid "d648b741-ecb8-4ae6-a639-a47b58ded4a6")
+		)
+		(pin "5"
+			(uuid "24b2314d-bb4e-4042-9854-07ce9b5a2011")
+		)
+		(pin "8"
+			(uuid "78c83e3c-8755-4d84-b5cf-6f6a848f99bf")
+		)
+		(pin "7"
+			(uuid "08f15168-aed4-4734-b87c-9e55e938f2dc")
+		)
+		(pin "9"
+			(uuid "bb42fc00-e4c7-42e4-b8fc-a7dfc42bca39")
+		)
+		(pin "6"
+			(uuid "fb875071-c792-4b15-8526-8c8670ddb18e")
+		)
+		(pin "1"
+			(uuid "a7270691-1c4d-44bc-9576-b0a19ef84577")
+		)
+		(pin "2"
+			(uuid "8cedd170-897c-47bc-9ec6-7be60b792774")
+		)
+		(pin "3"
+			(uuid "e5743f27-2c4e-4600-b5b1-fb61808a9eb6")
+		)
+		(pin "4"
+			(uuid "bdff75f4-f606-4b4d-8fd7-5009bfc422d5")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "U403")
 					(unit 1)
 				)
 			)
@@ -6867,6 +7422,107 @@
 		)
 	)
 	(symbol
+		(lib_id "HopHop_Power_Management:TPS3840PL")
+		(at 238.76 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07b57c91-cddf-471a-acf3-a3c51658be67")
+		(property "Reference" "U404"
+			(at 241.3 119.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TPS3840PL40"
+			(at 241.3 121.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 238.76 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3840.pdf"
+			(at 238.76 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Nano-power voltage supervisor, fixed threshold, push-pull active-low reset, manual reset and programmable delay, 1.5-10 V, 300 nA, SOT-23-5"
+			(at 238.76 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS3840PL40DBVR"
+			(at 238.76 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f47da774-d78a-4035-92f7-4aa221ecdf42")
+		)
+		(pin "3"
+			(uuid "cec46ae2-2592-47e6-a96d-db48f1b6c8c8")
+		)
+		(pin "4"
+			(uuid "a40c663f-68bf-4368-a2dc-793d6fd16f37")
+		)
+		(pin "5"
+			(uuid "6a1da601-3306-4969-ad9a-10096b162d4e")
+		)
+		(pin "1"
+			(uuid "ad1f84f4-d710-4e4f-ae7c-bb358e2ffda6")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "U404")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "HopHop_Power:GND")
 		(at 96.52 106.68 0)
 		(unit 1)
@@ -7039,6 +7695,83 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "L402")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 241.3 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "175c67b4-2390-48dd-8d69-25524b4ac62f")
+		(property "Reference" "#PWR440"
+			(at 241.3 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 241.3 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 241.3 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 241.3 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 241.3 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3793379-dc63-4f87-8c1b-0ec806e61d85")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR440")
 					(unit 1)
 				)
 			)
@@ -7451,6 +8184,255 @@
 		)
 	)
 	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 236.22 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "213e14f2-d9ee-4e79-8d06-7438f866352c")
+		(property "Reference" "#PWR433"
+			(at 236.22 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 236.22 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1a81e932-6d52-47b8-bb4e-40827c1fb593")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR433")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 228.6 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "23b566f3-c52a-4d6d-be82-7c414a8e3a1f")
+		(property "Reference" "#PWR439"
+			(at 228.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 228.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d328eff5-4f45-4c2f-98a9-e539f8e1638f")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR439")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Transistor_FET:DMN2990UFA")
+		(at 259.08 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "28aab6a4-4645-4845-92f1-a67ee9196730")
+		(property "Reference" "Q401"
+			(at 265.43 82.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DMN2990UFA"
+			(at 265.43 84.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "HopHop_Package_DFN_QFN:Diodes_X2-DFN0806-3_0.8x0.6mm_P0.35mm_GSD"
+			(at 259.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMN2990UFA.pdf"
+			(at 259.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "20V, 0.51A N-channel MOSFET with body diode and bidirectional gate ESD protection, X2-DFN0806-3"
+			(at 259.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DMN2990UFA-7B"
+			(at 259.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "D"
+			(uuid "5e9d3b2a-667d-4069-bc04-38981b0deb58")
+		)
+		(pin "G"
+			(uuid "700b8b1b-3e42-4498-adde-d99b8885d656")
+		)
+		(pin "S"
+			(uuid "5cb24715-aa7f-4b05-84d4-34a1a0799ca9")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "Q401")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "HopHop_Device:C_Small")
 		(at 60.96 124.46 0)
 		(unit 1)
@@ -7797,6 +8779,109 @@
 	)
 	(symbol
 		(lib_id "HopHop_Device:R_Small")
+		(at 271.78 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "31a8a7eb-570b-4455-ba5e-3a2bda3289f4")
+		(property "Reference" "R415"
+			(at 274.32 70.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 274.32 72.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "HopHop_Resistor_SMD:R_0402_1005Metric"
+			(at 271.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 271.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 271.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW0402100KFKED"
+			(at 271.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "CRCW0402100KFKED"
+			(at 271.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "317aff08-df89-4814-9243-c20d7ca342de")
+		)
+		(pin "2"
+			(uuid "cffe9ef5-49d9-4274-ba7a-04450bad8887")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "R415")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Device:R_Small")
 		(at 50.8 119.38 270)
 		(unit 1)
 		(body_style 1)
@@ -7968,6 +9053,109 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "#PWR412")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Device:C_Small")
+		(at 261.62 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3dad423a-8a29-4b99-9708-0f9b0a613664")
+		(property "Reference" "C418"
+			(at 264.16 29.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 264.16 31.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 261.62 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 261.62 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R72A104KA35D"
+			(at 261.62 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "GRM188R72A104KA35D"
+			(at 261.62 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "931b543a-68b8-43d9-a040-6dc00fd50f1f")
+		)
+		(pin "2"
+			(uuid "3f720ed2-6a1f-40e1-b706-e2bb9bb7cb4d")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "C418")
 					(unit 1)
 				)
 			)
@@ -8254,6 +9442,83 @@
 		)
 	)
 	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 254 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "437e75aa-0b34-4f0a-88aa-3c1321e58d14")
+		(property "Reference" "#PWR434"
+			(at 254 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 254 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 254 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bdf08a08-ea2b-4b21-ad40-21a7e349120c")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR434")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "HopHop_Switch:PTS526SM15SMTR2")
 		(at 200.66 76.2 270)
 		(unit 1)
@@ -8476,6 +9741,107 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "#PWR413")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Device:C_Small")
+		(at 228.6 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4cde10e5-ad70-4110-9208-e0180cb49573")
+		(property "Reference" "C419"
+			(at 223.9 118.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470n"
+			(at 223.9 120.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 228.6 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R71C474KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
+			(at 228.6 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 228.6 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "GRM188R71C474KA88D"
+			(at 228.6 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R71C474KA88D"
+			(at 228.6 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e3608b72-e45a-4993-a4a6-a768f16dd1e0")
+		)
+		(pin "2"
+			(uuid "4b97b111-e9bd-4f68-9985-26a684f899ab")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "C419")
 					(unit 1)
 				)
 			)
@@ -8952,6 +10318,83 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "#PWR409")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Power:+3V3")
+		(at 271.78 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5fc4c2b1-ede9-428d-9cf5-8f7882af4079")
+		(property "Reference" "#PWR438"
+			(at 271.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 271.78 62.484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 271.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8351b7d1-d55f-4ac2-bb9f-fec2e513cd1f")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR438")
 					(unit 1)
 				)
 			)
@@ -9646,107 +11089,6 @@
 		)
 	)
 	(symbol
-		(lib_id "HopHop_Device:C_Small")
-		(at 228.6 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4cde10e5-ad70-4110-9208-e0180cb49573")
-		(property "Reference" "C419"
-			(at 223.9 118.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "470n"
-			(at 223.9 120.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 228.6 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R71C474KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 228.6 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 228.6 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "GRM188R71C474KA88D"
-			(at 228.6 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM188R71C474KA88D"
-			(at 228.6 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e3608b72-e45a-4993-a4a6-a768f16dd1e0")
-		)
-		(pin "2"
-			(uuid "4b97b111-e9bd-4f68-9985-26a684f899ab")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "C419")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "HopHop_Power:GND")
 		(at 200.66 83.82 0)
 		(unit 1)
@@ -10304,6 +11646,83 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "#PWR417")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 223.52 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8bc19ab6-a437-40be-8fe1-291e1e1acaa9")
+		(property "Reference" "#PWR441"
+			(at 223.52 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 223.52 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 223.52 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c35e3808-39f0-4233-8d91-aa8279cdd2b7")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR441")
 					(unit 1)
 				)
 			)
@@ -11873,6 +13292,212 @@
 		)
 	)
 	(symbol
+		(lib_id "HopHop_Device:R_Small")
+		(at 241.3 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c91c8d0d-9836-4cf3-99d7-482929cfdfc1")
+		(property "Reference" "R417"
+			(at 238.76 87.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 238.76 89.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "HopHop_Resistor_SMD:R_0402_1005Metric"
+			(at 241.3 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 241.3 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 241.3 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW0402100KFKED"
+			(at 241.3 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "CRCW0402100KFKED"
+			(at 241.3 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "13e68618-7c82-477b-b933-fced4689b4dc")
+		)
+		(pin "2"
+			(uuid "67318da4-087d-4d64-9e01-c764314049eb")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "R417")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Device:C_Small")
+		(at 223.52 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1234990-0009-428d-935e-e450b2461766")
+		(property "Reference" "C420"
+			(at 216.4 103.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 216.4 105.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 223.52 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 223.52 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R72A104KA35D"
+			(at 223.52 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "GRM188R72A104KA35D"
+			(at 223.52 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df6f507e-e5c3-44d3-a385-82670688965c")
+		)
+		(pin "2"
+			(uuid "d86d5daa-3529-4561-8132-70e02eddb3ae")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "C420")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "HopHop_Power:GND")
 		(at 81.28 106.68 0)
 		(unit 1)
@@ -12021,6 +13646,83 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "#PWR416")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 238.76 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "db26c826-18c2-4460-8510-25cc47914003")
+		(property "Reference" "#PWR442"
+			(at 238.76 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 238.76 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 238.76 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "53e91362-e2c3-4612-bb0c-4a96c89ffc23")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR442")
 					(unit 1)
 				)
 			)
@@ -12607,6 +14309,83 @@
 		)
 	)
 	(symbol
+		(lib_id "HopHop_Power:GND")
+		(at 261.62 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f40e4721-be54-4190-a685-170fff4d4db0")
+		(property "Reference" "#PWR437"
+			(at 261.62 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 261.62 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 261.62 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "910f1734-9118-4e0f-ae28-f90c0502d7dd")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR437")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "HopHop_Device:C_Small")
 		(at 127 35.56 0)
 		(unit 1)
@@ -12803,6 +14582,83 @@
 			(project "grasshopper-cerberus"
 				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
 					(reference "R401")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HopHop_Power:+3V3")
+		(at 254 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa623a84-e28a-4119-a746-9679f5530588")
+		(property "Reference" "#PWR435"
+			(at 254 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 254 21.844 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 254 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "46872fef-23aa-467f-b504-10a68a14d6f3")
+		)
+		(instances
+			(project "grasshopper-cerberus"
+				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
+					(reference "#PWR435")
 					(unit 1)
 				)
 			)
@@ -13087,1639 +14943,5 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 129.54 73.66) (xy 121.92 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e63fd44b-8d2a-459d-9ae7-fbe24d2953aa")
-	)
-	(label "MCU_D+"
-		(at 121.92 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "44863263-4fa4-40a2-b86a-49bb38f77825")
-	)
-	(wire
-		(pts
-			(xy 129.54 76.2) (xy 121.92 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "712510b8-9e55-4d51-a106-6fc10496ce86")
-	)
-	(label "MCU_D-"
-		(at 121.92 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f949b0a8-bdd2-44b7-9a55-d8bbeb8af82b")
-	)
-	(symbol
-		(lib_id "HopHop_Analog_Switch:TS3USB221ARSE")
-		(at 254 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "05d5c176-624c-43cb-a60c-cb808d1ee809")
-		(property "Reference" "U403"
-			(at 255.27 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TS3USB221ARSE"
-			(at 255.27 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm"
-			(at 254 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf"
-			(at 254 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "High-speed USB 2.0 1:2 switch, 6 ohm, 900 MHz, active-low enable, isolates when unpowered, 2.5-3.3 V, UQFN-10 RSE"
-			(at 254 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "TS3USB221ARSER"
-			(at 254 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "10"
-			(uuid "d648b741-ecb8-4ae6-a639-a47b58ded4a6")
-		)
-		(pin "5"
-			(uuid "24b2314d-bb4e-4042-9854-07ce9b5a2011")
-		)
-		(pin "8"
-			(uuid "78c83e3c-8755-4d84-b5cf-6f6a848f99bf")
-		)
-		(pin "7"
-			(uuid "08f15168-aed4-4734-b87c-9e55e938f2dc")
-		)
-		(pin "9"
-			(uuid "bb42fc00-e4c7-42e4-b8fc-a7dfc42bca39")
-		)
-		(pin "6"
-			(uuid "fb875071-c792-4b15-8526-8c8670ddb18e")
-		)
-		(pin "1"
-			(uuid "a7270691-1c4d-44bc-9576-b0a19ef84577")
-		)
-		(pin "2"
-			(uuid "8cedd170-897c-47bc-9ec6-7be60b792774")
-		)
-		(pin "3"
-			(uuid "e5743f27-2c4e-4600-b5b1-fb61808a9eb6")
-		)
-		(pin "4"
-			(uuid "bdff75f4-f606-4b4d-8fd7-5009bfc422d5")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "U403")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 243.84 48.26) (xy 236.22 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7dd91e5-6bd5-4ab5-afae-cf4ea04bcab0")
-	)
-	(label "MCU_D+"
-		(at 236.22 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "53d1cc9a-dcae-460d-a004-261c43c49950")
-	)
-	(wire
-		(pts
-			(xy 243.84 50.8) (xy 236.22 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dec2f065-b1a4-44c5-9623-1940414c3f60")
-	)
-	(label "MCU_D-"
-		(at 236.22 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f957a07d-05fa-4bc5-9c51-7c9ce3592ffc")
-	)
-	(wire
-		(pts
-			(xy 264.16 48.26) (xy 266.7 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25869c91-0c4f-4f65-a290-8d051a6bbea2")
-	)
-	(wire
-		(pts
-			(xy 264.16 50.8) (xy 266.7 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69eee6e7-cdc6-4599-bae4-bd43919a4ba6")
-	)
-	(no_connect
-		(at 264.16 55.88)
-		(uuid "a34c8c33-a94c-4378-ac2f-6dee9e28f66b")
-	)
-	(no_connect
-		(at 264.16 58.42)
-		(uuid "9d045ee6-074e-4e65-ae25-05cee9a40f74")
-	)
-	(wire
-		(pts
-			(xy 243.84 58.42) (xy 236.22 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "648f6efc-4070-4a79-b110-0da0f9ad5a68")
-	)
-	(wire
-		(pts
-			(xy 236.22 58.42) (xy 236.22 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e93da60-3211-4c70-bb78-5b62ba82b524")
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 236.22 60.96 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "213e14f2-d9ee-4e79-8d06-7438f866352c")
-		(property "Reference" "#PWR433"
-			(at 236.22 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 236.22 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 236.22 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 236.22 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 236.22 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "1a81e932-6d52-47b8-bb4e-40827c1fb593")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR433")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 254 66.04) (xy 254 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18599303-0d00-46e4-bc8c-638f82e1f328")
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 254 68.58 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "437e75aa-0b34-4f0a-88aa-3c1321e58d14")
-		(property "Reference" "#PWR434"
-			(at 254 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 254 72.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 254 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 254 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 254 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "bdf08a08-ea2b-4b21-ad40-21a7e349120c")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR434")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 254 43.18) (xy 254 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd71e6d4-d92d-4edf-893d-e1490bcdf271")
-	)
-	(wire
-		(pts
-			(xy 254 27.94) (xy 254 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b91b5c2e-b345-4910-b14c-357918f9b9de")
-	)
-	(symbol
-		(lib_id "HopHop_Power:+3V3")
-		(at 254 25.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "fa623a84-e28a-4119-a746-9679f5530588")
-		(property "Reference" "#PWR435"
-			(at 254 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "+3V3"
-			(at 254 21.844 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 254 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 254 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 254 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "46872fef-23aa-467f-b504-10a68a14d6f3")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR435")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 254 27.94) (xy 261.62 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6338ecc0-4b7a-4b3a-9580-98f1f9dd7993")
-	)
-	(symbol
-		(lib_id "HopHop_Device:C_Small")
-		(at 261.62 30.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3dad423a-8a29-4b99-9708-0f9b0a613664")
-		(property "Reference" "C418"
-			(at 264.16 29.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100n"
-			(at 264.16 31.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 261.62 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 261.62 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 261.62 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "GRM188R72A104KA35D"
-			(at 261.62 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Source" "GRM188R72A104KA35D"
-			(at 261.62 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "931b543a-68b8-43d9-a040-6dc00fd50f1f")
-		)
-		(pin "2"
-			(uuid "3f720ed2-6a1f-40e1-b706-e2bb9bb7cb4d")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "C418")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "HopHop_Device:C_Small")
-		(at 223.52 104.14 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d1234990-0009-428d-935e-e450b2461766")
-		(property "Reference" "C420"
-			(at 216.4 103.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100n"
-			(at 216.4 105.19 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 223.52 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 223.52 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 223.52 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "GRM188R72A104KA35D"
-			(at 223.52 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Source" "GRM188R72A104KA35D"
-			(at 223.52 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "df6f507e-e5c3-44d3-a385-82670688965c")
-		)
-		(pin "2"
-			(uuid "d86d5daa-3529-4561-8132-70e02eddb3ae")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "C420")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 261.62 33.02) (xy 261.62 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "685d7381-0d75-4928-8471-16b88da602a0")
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 261.62 35.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "01874bfc-12e4-453f-b7c5-2a5f99ec375b")
-		(property "Reference" "#PWR436"
-			(at 261.62 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 261.62 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 261.62 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 261.62 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "86b53353-2714-4b53-9cd7-2c24e8455eb1")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR436")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VBUS_SW"
-		(at 172.72 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "da3333e8-02e1-444f-9efc-269555432897")
-	)
-	(wire
-		(pts
-			(xy 243.84 60.96) (xy 241.3 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d35b60fc-a802-4791-b6d5-7883f5661529")
-	)
-	(wire
-		(pts
-			(xy 241.3 60.96) (xy 241.3 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26b7cc09-ed55-4f6e-9e34-b466904fb592")
-	)
-	(wire
-		(pts
-			(xy 241.3 76.2) (xy 261.62 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d9e7c70d-8082-425a-897e-bd2e6b1b9def")
-	)
-	(label "~{USB_EN}"
-		(at 241.3 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "be5a461d-0d6a-4d09-99be-393f4a2fb339")
-	)
-	(wire
-		(pts
-			(xy 261.62 76.2) (xy 261.62 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54ce5805-0727-47cf-9176-f004104a09b6")
-	)
-	(symbol
-		(lib_id "HopHop_Transistor_FET:DMN2990UFA")
-		(at 259.08 83.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "28aab6a4-4645-4845-92f1-a67ee9196730")
-		(property "Reference" "Q401"
-			(at 265.43 82.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DMN2990UFA"
-			(at 265.43 84.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "HopHop_Package_DFN_QFN:Diodes_X2-DFN0806-3_0.8x0.6mm_P0.35mm_GSD"
-			(at 259.08 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMN2990UFA.pdf"
-			(at 259.08 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "20V, 0.51A N-channel MOSFET with body diode and bidirectional gate ESD protection, X2-DFN0806-3"
-			(at 259.08 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "DMN2990UFA-7B"
-			(at 259.08 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "D"
-			(uuid "5e9d3b2a-667d-4069-bc04-38981b0deb58")
-		)
-		(pin "G"
-			(uuid "700b8b1b-3e42-4498-adde-d99b8885d656")
-		)
-		(pin "S"
-			(uuid "5cb24715-aa7f-4b05-84d4-34a1a0799ca9")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "Q401")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 261.62 88.9) (xy 261.62 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e158f94c-0423-4ec9-8bd5-30e65860d53a")
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 261.62 93.98 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "f40e4721-be54-4190-a685-170fff4d4db0")
-		(property "Reference" "#PWR437"
-			(at 261.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 261.62 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 261.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 261.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "910f1734-9118-4e0f-ae28-f90c0502d7dd")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR437")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 261.62 76.2) (xy 271.78 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "05ae967d-c7c0-4740-b1c9-38abbb797940")
-	)
-	(wire
-		(pts
-			(xy 271.78 76.2) (xy 271.78 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a145cad4-df06-4139-981c-45450253a196")
-	)
-	(symbol
-		(lib_id "HopHop_Device:R_Small")
-		(at 271.78 71.12 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "31a8a7eb-570b-4455-ba5e-3a2bda3289f4")
-		(property "Reference" "R415"
-			(at 274.32 70.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 274.32 72.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "HopHop_Resistor_SMD:R_0402_1005Metric"
-			(at 271.78 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
-			(at 271.78 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 271.78 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "CRCW0402100KFKED"
-			(at 271.78 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Source" "CRCW0402100KFKED"
-			(at 271.78 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "317aff08-df89-4814-9243-c20d7ca342de")
-		)
-		(pin "2"
-			(uuid "cffe9ef5-49d9-4274-ba7a-04450bad8887")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "R415")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "HopHop_Power_Management:TPS3840PL")
-		(at 238.76 111.76 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "07b57c91-cddf-471a-acf3-a3c51658be67")
-		(property "Reference" "U404"
-			(at 241.3 119.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TPS3840PL40"
-			(at 241.3 121.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 238.76 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3840.pdf"
-			(at 238.76 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Nano-power voltage supervisor, fixed threshold, push-pull active-low reset, manual reset and programmable delay, 1.5-10 V, 300 nA, SOT-23-5"
-			(at 238.76 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "TPS3840PL40DBVR"
-			(at 238.76 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "2"
-			(uuid "f47da774-d78a-4035-92f7-4aa221ecdf42")
-		)
-		(pin "3"
-			(uuid "cec46ae2-2592-47e6-a96d-db48f1b6c8c8")
-		)
-		(pin "4"
-			(uuid "a40c663f-68bf-4368-a2dc-793d6fd16f37")
-		)
-		(pin "5"
-			(uuid "6a1da601-3306-4969-ad9a-10096b162d4e")
-		)
-		(pin "1"
-			(uuid "ad1f84f4-d710-4e4f-ae7c-bb358e2ffda6")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "U404")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 271.78 68.58) (xy 271.78 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "078e26af-fe79-4189-b559-ac30e333d525")
-	)
-	(symbol
-		(lib_id "HopHop_Power:+3V3")
-		(at 271.78 66.04 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "5fc4c2b1-ede9-428d-9cf5-8f7882af4079")
-		(property "Reference" "#PWR438"
-			(at 271.78 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "+3V3"
-			(at 271.78 62.484 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 271.78 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 271.78 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 271.78 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "8351b7d1-d55f-4ac2-bb9f-fec2e513cd1f")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR438")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VBUS_SW"
-		(at 210.82 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a6ff42f2-c404-43c6-bca5-353516288045")
-	)
-	(wire
-		(pts
-			(xy 241.3 83.82) (xy 251.46 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "564078ea-b7cf-46b3-8294-9e0d4af3e565")
-	)
-	(wire
-		(pts
-			(xy 251.46 83.82) (xy 254 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "475e20d3-8da6-4409-b0c6-1046e1e3d678")
-	)
-	(wire
-		(pts
-			(xy 228.6 114.3) (xy 228.6 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8aae1e2e-3f83-4549-81ea-62f60c5796fc")
-	)
-	(wire
-		(pts
-			(xy 241.3 83.82) (xy 241.3 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9bfda8e0-aafa-4526-b5ab-f0be12629f4b")
-	)
-	(symbol
-		(lib_id "HopHop_Device:R_Small")
-		(at 241.3 88.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c91c8d0d-9836-4cf3-99d7-482929cfdfc1")
-		(property "Reference" "R417"
-			(at 238.76 87.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "100k"
-			(at 238.76 89.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "HopHop_Resistor_SMD:R_0402_1005Metric"
-			(at 241.3 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
-			(at 241.3 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 241.3 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "CRCW0402100KFKED"
-			(at 241.3 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Source" "CRCW0402100KFKED"
-			(at 241.3 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "13e68618-7c82-477b-b933-fced4689b4dc")
-		)
-		(pin "2"
-			(uuid "67318da4-087d-4d64-9e01-c764314049eb")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "R417")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 228.6 121.92) (xy 228.6 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "558bb6ae-7f98-466f-b1a2-76e6be42c1b7")
-	)
-	(wire
-		(pts
-			(xy 241.3 91.44) (xy 241.3 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "56c7e54b-9c05-40c7-8504-b570f422dc17")
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 228.6 124.46 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "23b566f3-c52a-4d6d-be82-7c414a8e3a1f")
-		(property "Reference" "#PWR439"
-			(at 228.6 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 228.6 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 228.6 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 228.6 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 228.6 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "d328eff5-4f45-4c2f-98a9-e539f8e1638f")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR439")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 238.76 121.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "db26c826-18c2-4460-8510-25cc47914003")
-		(property "Reference" "#PWR442"
-			(at 238.76 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 238.76 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 238.76 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 238.76 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "53e91362-e2c3-4612-bb0c-4a96c89ffc23")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR442")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 223.52 109.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "8bc19ab6-a437-40be-8fe1-291e1e1acaa9")
-		(property "Reference" "#PWR441"
-			(at 223.52 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 223.52 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 223.52 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 223.52 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 223.52 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "c35e3808-39f0-4233-8d91-aa8279cdd2b7")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR441")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "HopHop_Power:GND")
-		(at 241.3 93.98 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "175c67b4-2390-48dd-8d69-25524b4ac62f")
-		(property "Reference" "#PWR440"
-			(at 241.3 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 241.3 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 241.3 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 241.3 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 241.3 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(pin "1"
-			(uuid "b3793379-dc63-4f87-8c1b-0ec806e61d85")
-		)
-		(instances
-			(project "grasshopper-cerberus"
-				(path "/6479bd4a-4727-5570-862b-0cf216f0b124/2b07b656-2f18-47dd-9e8b-2675f9d0105e"
-					(reference "#PWR440")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 254 27.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "07117853-ddfd-4960-9008-20e1d18a7724")
-	)
-	(junction
-		(at 261.62 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "92a0ae6c-c55a-4d90-940d-9eaf7adbaf7e")
-	)
-	(junction
-		(at 251.46 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d3aa47e4-73e4-412d-87f8-8875fb08930c")
 	)
 )

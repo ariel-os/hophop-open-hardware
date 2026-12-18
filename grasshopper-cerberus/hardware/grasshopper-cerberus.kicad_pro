@@ -698,7 +698,7 @@
     "used_designators": "",
     "variants": [
       {
-        "description": "Carrier supplies radio 3.42–3.50 V under load, host 3.3 V and RTC backup; carrier charger accepts A21 wake.",
+        "description": "Carrier supplies 3.42–3.50 V under load at A2/B1, 3.3 V to U205 through B21 and RTC backup at A22. Its charger accepts A21 wake.",
         "name": "External power board"
       },
       {
